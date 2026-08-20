@@ -115,7 +115,8 @@ public class CacheBuilderGwtTest {
           }
         };
 
-    LoadingCache<Integer, Integer> cache = CacheBuilder.newBuilder().build(loader);
+    LoadingCache<Integer, Integer> cache =
+        CacheBuilder.newBuilder().concurrencyLevel(1).build(loader);
 
     cache.put(10, 20);
 
@@ -134,7 +135,11 @@ public class CacheBuilderGwtTest {
   @Test
   public void expireAfterAccess() {
     Cache<Integer, Integer> cache =
-        CacheBuilder.newBuilder().expireAfterAccess(1000, MILLISECONDS).ticker(fakeTicker).build();
+        CacheBuilder.newBuilder()
+            .concurrencyLevel(1)
+            .expireAfterAccess(1000, MILLISECONDS)
+            .ticker(fakeTicker)
+            .build();
 
     cache.put(0, 10);
     cache.put(2, 30);
@@ -150,7 +155,11 @@ public class CacheBuilderGwtTest {
   @Test
   public void expireAfterWrite() {
     Cache<Integer, Integer> cache =
-        CacheBuilder.newBuilder().expireAfterWrite(1000, MILLISECONDS).ticker(fakeTicker).build();
+        CacheBuilder.newBuilder()
+            .concurrencyLevel(1)
+            .expireAfterWrite(1000, MILLISECONDS)
+            .ticker(fakeTicker)
+            .build();
 
     cache.put(10, 100);
     cache.put(20, 200);
@@ -177,6 +186,7 @@ public class CacheBuilderGwtTest {
   public void expireAfterWriteAndAccess() {
     Cache<Integer, Integer> cache =
         CacheBuilder.newBuilder()
+            .concurrencyLevel(1)
             .expireAfterWrite(1000, MILLISECONDS)
             .expireAfterAccess(500, MILLISECONDS)
             .ticker(fakeTicker)
@@ -210,7 +220,7 @@ public class CacheBuilderGwtTest {
   @Test
   @J2ktIncompatible
   public void mapMethods() {
-    Cache<Integer, Integer> cache = CacheBuilder.newBuilder().build();
+    Cache<Integer, Integer> cache = CacheBuilder.newBuilder().concurrencyLevel(1).build();
 
     ConcurrentMap<Integer, Integer> asMap = cache.asMap();
 
@@ -316,7 +326,7 @@ public class CacheBuilderGwtTest {
 
   @Test
   public void putAll() {
-    Cache<Integer, Integer> cache = CacheBuilder.newBuilder().build();
+    Cache<Integer, Integer> cache = CacheBuilder.newBuilder().concurrencyLevel(1).build();
 
     cache.putAll(ImmutableMap.of(10, 20, 30, 50, 60, 90));
 
@@ -328,7 +338,7 @@ public class CacheBuilderGwtTest {
   @Test
   @J2ktIncompatible
   public void asMap_putAll() {
-    Cache<Integer, Integer> cache = CacheBuilder.newBuilder().build();
+    Cache<Integer, Integer> cache = CacheBuilder.newBuilder().concurrencyLevel(1).build();
     cache.asMap().putAll(ImmutableMap.of(10, 50, 30, 20, 60, 70, 5, 5));
 
     assertThat(cache.getIfPresent(10)).isEqualTo(50);
@@ -343,7 +353,7 @@ public class CacheBuilderGwtTest {
 
   @Test
   public void invalidate() {
-    Cache<Integer, Integer> cache = CacheBuilder.newBuilder().build();
+    Cache<Integer, Integer> cache = CacheBuilder.newBuilder().concurrencyLevel(1).build();
 
     cache.put(654, 2675);
     cache.put(2456, 56);
@@ -386,7 +396,11 @@ public class CacheBuilderGwtTest {
   @J2ktIncompatible
   public void asMap_containsValue() {
     Cache<Integer, Integer> cache =
-        CacheBuilder.newBuilder().expireAfterWrite(20000, MILLISECONDS).ticker(fakeTicker).build();
+        CacheBuilder.newBuilder()
+            .concurrencyLevel(1)
+            .expireAfterWrite(20000, MILLISECONDS)
+            .ticker(fakeTicker)
+            .build();
 
     cache.put(654, 2675);
     fakeTicker.advance(10000, MILLISECONDS);
@@ -406,7 +420,11 @@ public class CacheBuilderGwtTest {
   @J2ktIncompatible
   public void asMap_containsKey() {
     Cache<Integer, Integer> cache =
-        CacheBuilder.newBuilder().expireAfterWrite(20000, MILLISECONDS).ticker(fakeTicker).build();
+        CacheBuilder.newBuilder()
+            .concurrencyLevel(1)
+            .expireAfterWrite(20000, MILLISECONDS)
+            .ticker(fakeTicker)
+            .build();
 
     cache.put(654, 2675);
     fakeTicker.advance(10000, MILLISECONDS);
@@ -426,7 +444,11 @@ public class CacheBuilderGwtTest {
   @J2ktIncompatible
   public void asMapValues_contains() {
     Cache<Integer, Integer> cache =
-        CacheBuilder.newBuilder().expireAfterWrite(1000, MILLISECONDS).ticker(fakeTicker).build();
+        CacheBuilder.newBuilder()
+            .concurrencyLevel(1)
+            .expireAfterWrite(1000, MILLISECONDS)
+            .ticker(fakeTicker)
+            .build();
 
     cache.put(10, 20);
     fakeTicker.advance(500, MILLISECONDS);
@@ -444,7 +466,11 @@ public class CacheBuilderGwtTest {
   @J2ktIncompatible
   public void asMapKeySet() {
     Cache<Integer, Integer> cache =
-        CacheBuilder.newBuilder().expireAfterWrite(1000, MILLISECONDS).ticker(fakeTicker).build();
+        CacheBuilder.newBuilder()
+            .concurrencyLevel(1)
+            .expireAfterWrite(1000, MILLISECONDS)
+            .ticker(fakeTicker)
+            .build();
 
     cache.put(10, 20);
     fakeTicker.advance(500, MILLISECONDS);
@@ -462,7 +488,11 @@ public class CacheBuilderGwtTest {
   @J2ktIncompatible
   public void asMapKeySet_contains() {
     Cache<Integer, Integer> cache =
-        CacheBuilder.newBuilder().expireAfterWrite(1000, MILLISECONDS).ticker(fakeTicker).build();
+        CacheBuilder.newBuilder()
+            .concurrencyLevel(1)
+            .expireAfterWrite(1000, MILLISECONDS)
+            .ticker(fakeTicker)
+            .build();
 
     cache.put(10, 20);
     fakeTicker.advance(500, MILLISECONDS);
@@ -480,7 +510,11 @@ public class CacheBuilderGwtTest {
   @J2ktIncompatible
   public void asMapEntrySet() {
     Cache<Integer, Integer> cache =
-        CacheBuilder.newBuilder().expireAfterWrite(1000, MILLISECONDS).ticker(fakeTicker).build();
+        CacheBuilder.newBuilder()
+            .concurrencyLevel(1)
+            .expireAfterWrite(1000, MILLISECONDS)
+            .ticker(fakeTicker)
+            .build();
 
     cache.put(10, 20);
     fakeTicker.advance(500, MILLISECONDS);
@@ -500,7 +534,11 @@ public class CacheBuilderGwtTest {
   @J2ktIncompatible
   public void asMapValues_iteratorRemove() {
     Cache<Integer, Integer> cache =
-        CacheBuilder.newBuilder().expireAfterWrite(1000, MILLISECONDS).ticker(fakeTicker).build();
+        CacheBuilder.newBuilder()
+            .concurrencyLevel(1)
+            .expireAfterWrite(1000, MILLISECONDS)
+            .ticker(fakeTicker)
+            .build();
 
     cache.put(10, 20);
     Iterator<Integer> iterator = cache.asMap().values().iterator();
